@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipe Recommender</title>
+    <!-- Connect to the CSS file in the static folder -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Enter ingredients (comma-separated):</h1>
+    <form method="POST" action="/recommend">
+        <input type="text" name="ingredients" placeholder="e.g., tomato, cheese, pasta" required>
+        <button type="submit">Get Recipes</button>
+    </form>
+
+    {% if recipes %}
+        <h2>Recommended Recipes:</h2>
+        <ul>
+            {% for recipe in recipes %}
+                <li>
+                    <h3>{{ recipe.title }}</h3>
+                    <img src="{{ recipe.image }}" alt="{{ recipe.title }}">
+                    <h4>Ingredients:</h4>
+                    <ul>
+                        {% for ing in recipe.ingredients %}
+                            <li>{{ ing }}</li>
+                        {% endfor %}
+                    </ul>
+                    <h4>Instructions:</h4>
+                    <p>{{ recipe.instructions | safe }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
